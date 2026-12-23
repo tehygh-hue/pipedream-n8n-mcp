@@ -1,0 +1,36 @@
+{
+  "finished_at": "2026-12-23T05:34:35.702Z",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "name": "pd.buildInputPayload prefers zip_base64",
+      "ok": true
+    },
+    {
+      "name": "pd.buildInputPayload uses files when no zip",
+      "ok": true
+    },
+    {
+      "name": "pd.buildInputPayload wraps a single workflow object",
+      "ok": true
+    },
+    {
+      "name": "pd.buildInputPayload rejects empty input with a helpful message",
+      "ok": true
+    },
+    {
+      "name": "pd.compactAudit keeps endpoint + summary and trims non-audit fields",
+      "ok": true
+    },
+    {
+      "name": "pd.compactConvert keeps the n8n workflow and validation, drops audit detail",
+      "ok": true
+    },
+    {
+      "name": "pd.compactDiff keeps mapping rows and coverage",
+      "ok": true
+    }
+  ]
+}

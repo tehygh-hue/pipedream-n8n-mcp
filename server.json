@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.tehygh-hue/pipedream-n8n-mcp",
+  "description": "Pipedream-to-n8n migration MCP: audit risk, convert to n8n JSON and diff steps.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/tehygh-hue/pipedream-n8n-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@tehygh/pipedream-n8n-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WORKFLOW_AUDIT_API_URL",
+          "description": "Override the Workflow Refugee API base URL.",
+          "default": "https://workflow-refugee-audit-api.onrender.com",
+          "isRequired": false
+        },
+        {
+          "name": "RAPIDAPI_KEY",
+          "description": "Optional RapidAPI key when calling through the RapidAPI gateway.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

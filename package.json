@@ -1,0 +1,57 @@
+{
+  "name": "@tehygh/pipedream-n8n-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Pipedream→n8n migration: audit risk, convert to n8n workflow JSON and diff steps via the live Workflow Refugee API. Stdio + Streamable HTTP.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pipedream-n8n-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "glama.json",
+    "server.json",
+    "Dockerfile"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "node tests/smoke-test.mjs",
+    "test:unit": "node tests/unit-test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pipedream",
+    "n8n",
+    "workflow-migration",
+    "automation",
+    "ai-agent"
+  ],
+  "author": "tehygh-hue",
+  "homepage": "https://github.com/tehygh-hue/pipedream-n8n-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tehygh-hue/pipedream-n8n-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tehygh-hue/pipedream-n8n-mcp/issues"
+  }
+}

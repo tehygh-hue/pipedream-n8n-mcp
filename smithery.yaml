@@ -1,0 +1,38 @@
+# Smithery configuration — https://smithery.ai/docs/build/project-config
+# stdio server launched with npx; configSchema is rendered as a form by Smithery.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiBaseUrl:
+        type: string
+        title: Workflow Refugee API base URL
+        description: Override the API base URL (default https://workflow-refugee-audit-api.onrender.com).
+        default: https://workflow-refugee-audit-api.onrender.com
+      rapidApiKey:
+        type: string
+        title: RapidAPI key (optional)
+        description: Only needed if you call the API through the RapidAPI gateway.
+        format: password
+      rapidApiHost:
+        type: string
+        title: RapidAPI host (optional)
+        description: X-RapidAPI-Host value when using the RapidAPI gateway.
+      proxySecret:
+        type: string
+        title: RapidAPI proxy secret (optional)
+        description: Sent as X-RapidAPI-Proxy-Secret if your deployment requires it.
+        format: password
+    additionalProperties: false
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@tehygh/pipedream-n8n-mcp'],
+      env: {
+        ...(config.apiBaseUrl ? { WORKFLOW_AUDIT_API_URL: config.apiBaseUrl } : {}),
+        ...(config.rapidApiKey ? { RAPIDAPI_KEY: config.rapidApiKey } : {}),
+        ...(config.rapidApiHost ? { RAPIDAPI_HOST: config.rapidApiHost } : {}),
+        ...(config.proxySecret ? { RAPIDAPI_PROXY_SECRET: config.proxySecret } : {}),
+      },
+    })

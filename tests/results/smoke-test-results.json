@@ -1,0 +1,100 @@
+{
+  "server": "@tehygh/pipedream-n8n-mcp",
+  "started_at": "2026-12-23T05:34:36.045Z",
+  "node_version": "v22.12.0",
+  "servers": {
+    "pipedream-n8n-mcp/stdio": {
+      "serverInfo": {
+        "name": "@tehygh/pipedream-n8n-mcp",
+        "version": "1.0.0"
+      },
+      "protocolVersion": null,
+      "tools": [
+        "audit_pipedream_workflow",
+        "convert_pipedream_to_n8n",
+        "diff_pipedream_to_n8n",
+        "check_workflow_audit_api_health",
+        "pipedream_migration_facts"
+      ],
+      "checks": [
+        {
+          "check": "initialize handshake",
+          "ok": true,
+          "detail": "@tehygh/pipedream-n8n-mcp@1.0.0"
+        },
+        {
+          "check": "tools/list returns 5 tools",
+          "ok": true,
+          "detail": "audit_pipedream_workflow, convert_pipedream_to_n8n, diff_pipedream_to_n8n, check_workflow_audit_api_health, pipedream_migration_facts"
+        },
+        {
+          "check": "tools/call check_workflow_audit_api_health",
+          "ok": true,
+          "detail": "ok=true, latency=279ms, service=workflow-refugee-converter-audit"
+        },
+        {
+          "check": "tools/call audit_pipedream_workflow (live API)",
+          "ok": true,
+          "detail": "endpoint=audit, workflows=1, risk=5, band=low, hours=~10–15 min, 198ms"
+        },
+        {
+          "check": "tools/call convert_pipedream_to_n8n (live API)",
+          "ok": true,
+          "detail": "nodes=2, valid=true, 211ms"
+        },
+        {
+          "check": "tools/call diff_pipedream_to_n8n (live API)",
+          "ok": true,
+          "detail": "mapping_rows=2, coverage=100%, 191ms"
+        },
+        {
+          "check": "tools/call pipedream_migration_facts",
+          "ok": true,
+          "detail": "deadline=Pipedream docs say the exporter is available until 2027-04-3…"
+        },
+        {
+          "check": "tools/call audit with no input returns isError",
+          "ok": true,
+          "detail": "No workflow supplied. Pass exactly one of: workflow (Pipedre"
+        }
+      ]
+    },
+    "pipedream-n8n-mcp/http": {
+      "serverInfo": {
+        "name": "@tehygh/pipedream-n8n-mcp",
+        "version": "1.0.0"
+      },
+      "tools": [
+        "audit_pipedream_workflow",
+        "convert_pipedream_to_n8n",
+        "diff_pipedream_to_n8n",
+        "check_workflow_audit_api_health",
+        "pipedream_migration_facts"
+      ],
+      "checks": [
+        {
+          "check": "GET /health",
+          "ok": true,
+          "detail": "{\"status\":\"ok\",\"server\":\"@tehygh/pipedream-n8n-mcp\",\"version\":\"1.0.0\",\"transport\":\"streamable-http\"}"
+        },
+        {
+          "check": "initialize + tools/list over Streamable HTTP",
+          "ok": true,
+          "detail": "audit_pipedream_workflow, convert_pipedream_to_n8n, diff_pipedream_to_n8n, check_workflow_audit_api_health, pipedream_migration_facts"
+        },
+        {
+          "check": "tools/call over Streamable HTTP",
+          "ok": true,
+          "detail": "data_deletion=All Workflows data — including connected-account O…"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "finished_at": "2026-12-23T05:34:37.603Z",
+  "suite_errors": []
+}
