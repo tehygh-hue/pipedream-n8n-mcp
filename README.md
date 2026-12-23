@@ -13,6 +13,8 @@ It wraps the live **Workflow Refugee Converter & Audit API** (`https://workflow-
 
 [![pipedream-n8n-mcp MCP server](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tehygh-hue-pipedream-n8n-mcp-a157ef77/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tehygh-hue-pipedream-n8n-mcp-a157ef77)
+
 ---
 
 ## Quick start
