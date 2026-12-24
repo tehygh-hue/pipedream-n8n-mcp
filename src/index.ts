@@ -372,7 +372,7 @@ function buildServer(): McpServer {
         free_resources: {
           browser_converter: FREE_TOOL_URL,
           guides: GUIDE_URLS,
-          paid_batch_unlock: "Gumroad $9 / $19 / $29 (optional; everything runs in the browser, no upload).",
+          paid_batch_unlock: "Paid batch unlock $9 / $19 / $29 — checkout opening soon; join the waitlist: https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1 (optional; everything runs in the browser, no upload).",
         },
         api_tools_in_this_server: ["audit_pipedream_workflow", "convert_pipedream_to_n8n", "diff_pipedream_to_n8n", "check_workflow_audit_api_health"],
         disclosure: "Built by the maker of the Workflow Refugee API and the free pipedream-to-n8n web tool. Not affiliated with Pipedream, Workday or n8n.",
