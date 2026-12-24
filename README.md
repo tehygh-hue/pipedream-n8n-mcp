@@ -1,5 +1,19 @@
 # @tehygh/pipedream-n8n-mcp
 
+> **Start here — install in one line:** `npx -y github:tehygh-hue/pipedream-n8n-mcp`
+>
+> **Live API:** https://workflow-refugee-audit-api.onrender.com/docs · **Catalog:** https://tehygh-hue.github.io/b2b-api-mcp-hub/
+
+| Step | Go |
+| --- | --- |
+| 1. Install (stdio, works now) | `npx -y github:tehygh-hue/pipedream-n8n-mcp` |
+| 2. Wake / verify the live API | [health](https://workflow-refugee-audit-api.onrender.com/health) · [Swagger /docs](https://workflow-refugee-audit-api.onrender.com/docs) · [OpenAPI](https://workflow-refugee-audit-api.onrender.com/openapi.json) |
+| 3. Compare all assets | [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/) — 12 APIs, 5 Apify Actors, 2 MCP servers, 5 free releases |
+| 4. Upgrade (REST API) | [Workflow Refugee API on API.market](https://api.market/store/workflowrefugee/workflow-refugee-audit) — Free trial → Pro $19/mo → Ultra $49/mo (listing In Review) |
+| 5. Upgrade (monitors, live now) | [Apify Store — ecru_jaguar](https://apify.com/ecru_jaguar) — pay-per-event Actors, $0.80–$1.80 / 1,000 results |
+| 6. Paid pack waitlist | [Waitlist issue #1](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1) |
+| Free extras | [Anti-Slop Agent Skills — LIVE on Agensi](https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills) · [GitHub Release novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0) |
+
 **MCP server for Pipedream → n8n migration.** AI agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code, Smithery, Glama) can audit a Pipedream workflow, convert it to n8n workflow JSON and diff the step mapping with one tool call.
 
 It wraps the live **Workflow Refugee Converter & Audit API** (`https://workflow-refugee-audit-api.onrender.com` → `POST /v1/audit`, `POST /v1/convert`, `POST /v1/diff`). No API key is required to start (the hosted API is open; you may point it at your own RapidAPI gateway with `RAPIDAPI_KEY`).
@@ -134,7 +148,7 @@ Limits enforced by the API: 400 files · 2 MB per file · 8 MB total · ZIP 10 M
 
 ## Free migration resources (disclosure: made by the same author)
 
-- Free in-browser analyzer/converter (no upload; 1 workflow free, batch unlock on Gumroad $9–$29): https://tehygh-hue.github.io/pipedream-to-n8n/
+- Free in-browser analyzer/converter (no upload; 1 workflow free; batch runs via the REST API or the [paid pack waitlist](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1)): https://tehygh-hue.github.io/pipedream-to-n8n/
 - Guides:
   - Step mapping: https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html
   - Exporting on Pipedream Free/Basic: https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html
