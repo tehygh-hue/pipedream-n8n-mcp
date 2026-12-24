@@ -28,7 +28,7 @@ import http from "node:http";
 import { buildInputPayload, compactAudit, compactConvert, compactDiff } from "./logic.js";
 const SERVER_NAME = "pipedream-n8n-mcp";
 const SERVER_TITLE = "@tehygh/pipedream-n8n-mcp";
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const DEFAULT_BASE_URL = "https://workflow-refugee-audit-api.onrender.com";
 const FREE_TOOL_URL = "https://tehygh-hue.github.io/pipedream-to-n8n/";
 const GUIDE_URLS = {
@@ -247,7 +247,7 @@ function buildServer() {
     });
     server.registerTool("diff_pipedream_to_n8n", {
         title: "Diff Pipedream steps against the converted n8n nodes",
-        description: "Step-by-step mapping diff between the source Pipedream workflow and the converted n8n workflow: mapping rows with status autos/mapped/review/placeholder/skipped, added helper nodes, manual-review nodes, auto-conversion coverage percent and n8n validation. Runs against the live Workflow Refugee API.",
+        description: "Diff a Pipedream workflow against the n8n workflow the converter produces from the same input (this converts the input; it does not compare an existing n8n file). Runs POST /v1/diff on the live Workflow Refugee API and returns, per workflow: mapping rows in step order with status auto, mapped, review, placeholder or skipped; added_nodes (trigger and helper nodes); manual_review_nodes; auto_coverage_percent; and n8n_validation. Source steps are matched to n8n nodes by exact step name or '<step> ' prefix. Input limits match convert: workflow JSON, files up to 400 (2 MB each, 8 MB total) or a ZIP up to 10 MB (32 MB unzipped); larger or unsupported steps come back as review rows rather than auto mappings. Returns compact JSON by default; detail='full' returns the raw API response.",
         inputSchema: commonInput,
         annotations: ANNOTATIONS,
     }, async (args) => {
