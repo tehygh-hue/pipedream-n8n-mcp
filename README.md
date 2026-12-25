@@ -1,37 +1,13 @@
 # @tehygh/pipedream-n8n-mcp
 
-> **Start here — install in one line:** `npx -y github:tehygh-hue/pipedream-n8n-mcp`
->
-> **Live API:** https://workflow-refugee-audit-api.onrender.com/docs · **Catalog:** https://tehygh-hue.github.io/b2b-api-mcp-hub/
+[![Glama · one-click hosted](https://img.shields.io/badge/Glama-Deploy%20Server%20%C2%B7%20hosted-3ddc97?style=for-the-badge)](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp) [![MCP · 5 tools](https://img.shields.io/badge/MCP-5%20tools-5b9dff?style=for-the-badge)](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp)
 
-| Step | Go |
-| --- | --- |
-| 1. Install (stdio, works now) | `npx -y github:tehygh-hue/pipedream-n8n-mcp` |
-| 2. Wake / verify the live API | [health](https://workflow-refugee-audit-api.onrender.com/health) · [Swagger /docs](https://workflow-refugee-audit-api.onrender.com/docs) · [OpenAPI](https://workflow-refugee-audit-api.onrender.com/openapi.json) |
-| 3. Compare all assets | [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/) — 12 APIs, 5 Apify Actors, 2 MCP servers, 5 free releases |
-| 4. Upgrade (REST API) | [Workflow Refugee API on API.market](https://api.market/store/workflowrefugee/workflow-refugee-audit) — Free trial → Pro $19/mo → Ultra $49/mo (listing In Review) |
-| 5. Upgrade (monitors, live now) | [Apify Store — ecru_jaguar](https://apify.com/ecru_jaguar) — pay-per-event Actors, $0.80–$1.80 / 1,000 results |
-| 6. Paid pack waitlist | [Waitlist issue #1](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1) |
-| Free extras | [Anti-Slop Agent Skills — LIVE on Agensi](https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills) · [GitHub Release novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0) |
+**▶ Hosted, one click — no install:** open **[Glama → pipedream-n8n-mcp → Deploy Server](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp)** and type `@pipedream-n8n-mcp …` in the chat.
+**💻 Local, one line:** `npx -y github:tehygh-hue/pipedream-n8n-mcp`  ·  **🟢 Live paid API (same family):** [OFAC Sanctions Screening API on API.market](https://api.market/store/workflowrefugee/ofac-sanctions-screening)  ·  **Catalog:** [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/)
 
-**MCP server for Pipedream → n8n migration.** AI agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code, Smithery, Glama) can audit a Pipedream workflow, convert it to n8n workflow JSON and diff the step mapping with one tool call.
+## 1 · Copy-paste setup — Claude Desktop / Cursor / VS Code
 
-It wraps the live **Workflow Refugee Converter & Audit API** (`https://workflow-refugee-audit-api.onrender.com` → `POST /v1/audit`, `POST /v1/convert`, `POST /v1/diff`). No API key is required to start (the hosted API is open; you may point it at your own RapidAPI gateway with `RAPIDAPI_KEY`).
-
-> Independent tool. Not affiliated with Pipedream, Workday or n8n.
-
-- Package: `@tehygh/pipedream-n8n-mcp` — npm publish pending; install from GitHub for now (`npx -y github:tehygh-hue/pipedream-n8n-mcp`)
-- Transport: stdio (default) + Streamable HTTP (`--http` / `MCP_TRANSPORT=http`)
-- Runtime: Node.js ≥ 18
-- License: MIT
-
-[![pipedream-n8n-mcp MCP server](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp)
-
----
-
-## Quick start
-
-### Claude Desktop (`claude_desktop_config.json`)
+**Claude Desktop** (`claude_desktop_config.json`) and **Cursor** (`~/.cursor/mcp.json`) — same block:
 
 ```json
 {
@@ -47,24 +23,7 @@ It wraps the live **Workflow Refugee Converter & Audit API** (`https://workflow-
 }
 ```
 
-### Cursor (`~/.cursor/mcp.json`)
-
-```json
-{
-  "mcpServers": {
-    "pipedream-n8n": {
-      "command": "npx",
-      "args": ["-y", "github:tehygh-hue/pipedream-n8n-mcp"]
-    }
-  }
-}
-```
-
-### Cline (`cline_mcp_settings.json`) / Windsurf (`mcp_config.json`)
-
-Same `mcpServers` block as above.
-
-### VS Code (`.vscode/mcp.json`)
+**VS Code** (`.vscode/mcp.json`):
 
 ```json
 {
@@ -78,16 +37,62 @@ Same `mcpServers` block as above.
 }
 ```
 
-### Streamable HTTP (hosted or local)
+Cline (`cline_mcp_settings.json`) and Windsurf (`mcp_config.json`) use the same `mcpServers` block. Needs Node.js ≥ 18 — no API key required.
 
-```bash
-MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/pipedream-n8n-mcp
-# or: npx -y github:tehygh-hue/pipedream-n8n-mcp --http
-# MCP endpoint: POST http://localhost:3000/mcp
-# health:       GET  http://localhost:3000/health
+## 2 · See it work — a real tool call (live, 2026-12-26 KST)
+
+Prompt: *"Audit this Pipedream workflow for migration to n8n — risk score, effort estimate and step mapping."* → the model calls `audit_pipedream_workflow` with `{ "workflow": { "name": "Inbound Lead Enricher", "triggers": [{ "type": "http", ... }], "steps": [{ "namespace": "normalize_lead", ... }] } }`:
+
+```json
+{
+  "service": "workflow-refugee-converter-audit",
+  "endpoint": "audit",
+  "summary": {
+    "workflow_count": 1,
+    "overall_signal": "green",
+    "overall_risk_score": 5,
+    "total_estimated_hours": { "low_hours": 0.17, "high_hours": 0.25, "label": "~10–15 min" },
+    "deletion_deadline": "2027-04-30"
+  },
+  "workflows": [
+    {
+      "name": "Inbound Lead Enricher",
+      "migration_risk_score": 5,
+      "risk_band": "low",
+      "estimate_label": "~10–15 min",
+      "checklist": ["Update callers to the new n8n webhook URL for trigger path `inbound-lead` (the old *.m.pipedream.net URL stops working when Pipedream shuts down)."],
+      "step_mapping": [
+        { "step": "trigger", "source": "HTTP trigger (POST /inbound-lead)", "target": "Webhook", "status": "auto" },
+        { "step": "normalize_lead", "source": "Node.js code", "target": "Code (Pipedream shim)", "status": "auto" }
+      ]
+    }
+  ]
+}
 ```
 
-The HTTP mode is stateless (no session IDs) so it works behind any serverless host or tunnel.
+The same call can also return `convert_pipedream_to_n8n` (importable n8n workflow JSON) and `diff_pipedream_to_n8n` (step-by-step mapping + coverage %).
+
+## 3 · Go further — LIVE paid API, monitors and hosted REST
+
+- **🟢 LIVE NOW on API.market — [US Sanctions & OFAC SDN Screening API](https://api.market/store/workflowrefugee/ofac-sanctions-screening)**: fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the U.S. Treasury OFAC SDN list — 0–100 match score, instant `BLOCK_AND_ESCALATE` / `MANUAL_REVIEW` / `CLEAR` decision, MCP endpoint included. **Free $0 (50 calls HARD) · Pro $19/mo · Ultra $49/mo · PAYG $0.0228/call.** First approved listing from the same 12-API family (approved 2026-12-25).
+- **This server's own REST API — [Workflow Refugee Converter & Audit API](https://workflow-refugee-audit-api.onrender.com/docs)** (live on Render, keyless; the MCP server wraps it): batch audit/convert/diff for many workflows — [API.market listing](https://api.market/store/workflowrefugee/workflow-refugee-audit) still In Review (Free trial → Pro $19/mo → Ultra $49/mo when approved).
+- **Live monitors (Apify Store):** [ecru_jaguar Actors](https://apify.com/ecru_jaguar) — pay-per-event, $0.80–$1.80 / 1,000 results.
+- **More:** [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/) · [free Pipedream→n8n browser tool](https://tehygh-hue.github.io/pipedream-to-n8n/) · [free Anti-Slop Agent Skills on Agensi](https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills) · [free releases novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0) · [paid pack waitlist](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1)
+
+---
+
+**MCP server for Pipedream → n8n migration.** AI agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code, Smithery, Glama) can audit a Pipedream workflow, convert it to n8n workflow JSON and diff the step mapping with one tool call.
+
+It wraps the live **Workflow Refugee Converter & Audit API** (`https://workflow-refugee-audit-api.onrender.com` → `POST /v1/audit`, `POST /v1/convert`, `POST /v1/diff`). No API key is required to start (the hosted API is open; you may point it at your own RapidAPI gateway with `RAPIDAPI_KEY`).
+
+> Independent tool. Not affiliated with Pipedream, Workday or n8n.
+
+- Package: `@tehygh/pipedream-n8n-mcp` — npm publish pending; install from GitHub for now (`npx -y github:tehygh-hue/pipedream-n8n-mcp`)
+- Transport: stdio (default) + Streamable HTTP (`--http` / `MCP_TRANSPORT=http`)
+- Runtime: Node.js ≥ 18
+- License: MIT
+
+[![pipedream-n8n-mcp MCP server](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tehygh-hue/pipedream-n8n-mcp)
 
 ---
 
@@ -171,7 +176,7 @@ npx -y github:tehygh-hue/pipedream-n8n-mcp
 
 The `dist/` build is committed, so the GitHub install runs without a build step.
 
-### Test results (re-verified 2026-12-23, KST)
+### Test results (re-verified 2026-12-26, KST · v1.0.2)
 
 - `npm test` — **11/11** checks passed (`tests/results/smoke-test-results.json`): initialize handshake, `tools/list` (5 tools), `check_workflow_audit_api_health` (ok), `audit_pipedream_workflow` (risk 5 / low / ~10–15 min), `convert_pipedream_to_n8n` (2 nodes, valid), `diff_pipedream_to_n8n` (100% coverage), `pipedream_migration_facts`, invalid-input `isError`, and Streamable HTTP `GET /health` + initialize + tools/list + tools/call.
 - `npm run test:unit` — **7/7** passed (`tests/results/unit-test-results.json`).

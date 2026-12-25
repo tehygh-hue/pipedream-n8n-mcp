@@ -31,7 +31,7 @@ import { buildInputPayload, compactAudit, compactConvert, compactDiff, type Json
 
 const SERVER_NAME = "pipedream-n8n-mcp";
 const SERVER_TITLE = "@tehygh/pipedream-n8n-mcp";
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const DEFAULT_BASE_URL = "https://workflow-refugee-audit-api.onrender.com";
 
 const FREE_TOOL_URL = "https://tehygh-hue.github.io/pipedream-to-n8n/";
