@@ -1,6 +1,6 @@
 {
   "name": "@tehygh/pipedream-n8n-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for Pipedream→n8n migration: audit risk, convert to n8n workflow JSON and diff steps via the live Workflow Refugee API. Stdio + Streamable HTTP.",
   "license": "MIT",
   "type": "module",
